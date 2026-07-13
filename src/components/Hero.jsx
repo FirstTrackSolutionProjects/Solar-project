@@ -25,29 +25,10 @@ function Hero() {
             Empowering minds. Enhancing skills. Building futures.
           </p>
 
-          <div className="flex flex-wrap gap-4 mb-10">
-            <a
-              href="#pricing"
-              className="inline-flex items-center rounded-full bg-coral-500 text-cream font-semibold px-6 py-3 hover:bg-coral-600 transition-colors"
-            >
-              See Pricing
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center rounded-full border border-ink-600/20 text-ink-600 font-semibold px-6 py-3 hover:border-teal-500 hover:text-teal-500 transition-colors"
-            >
-              Talk to Us
-            </a>
+          
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-x-6 gap-y-2 text-sm text-ink-400">
-            <span>www.firsttracksolutiontechnologies.com</span>
-            <span className="hidden sm:inline">|</span>
-            <span>contact@firsttracksolutiontechnologies.com</span>
-            <span className="hidden sm:inline">|</span>
-            <span>+91 82407 42313</span>
-          </div>
-        </div>
+         
 
         <div className="relative animate-fade-up [animation-delay:150ms]">
           <div className="absolute -inset-4 rounded-[2rem] bg-teal-500/10 -z-10" />

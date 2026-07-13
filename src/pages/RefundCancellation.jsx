@@ -55,7 +55,7 @@ function RefundCancellation() {
         <p className="text-sm text-ink-500">
           To request a cancellation or refund, contact us at{" "}
           <a href="mailto:contact@firsttracksolutiontechnologies.com" className="text-teal-600 font-medium hover:underline">
-            contact@firsttracksolutiontechnologies.com
+            contact@firsttracksolarenergy.in
           </a>{" "}
           or call{" "}
           <a href="tel:+918240742313" className="text-teal-600 font-medium hover:underline">

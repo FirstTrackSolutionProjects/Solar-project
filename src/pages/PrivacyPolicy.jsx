@@ -59,7 +59,7 @@ function PrivacyPolicy() {
         <p className="text-sm text-ink-500">
           For privacy-related requests, contact us at{" "}
           <a href="mailto:contact@firsttracksolutiontechnologies.com" className="text-teal-600 font-medium hover:underline">
-            contact@firsttracksolutiontechnologies.com
+            contact@firsttracksolarenergy.in
           </a>
         </p>
       </div>

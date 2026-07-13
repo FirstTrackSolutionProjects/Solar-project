@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom"
+
 const rows = [
   { label: "Quotation Value", amount: "₹3,20,000" },
   { label: "Project Cost", amount: "₹2,98,000" },
@@ -43,12 +45,18 @@ function PricingHybrid() {
             </div>
           </div>
 
-          <div className="bg-ink-700 text-cream rounded-2xl p-6 text-center">
+          <div className="bg-ink-700 text-cream rounded-2xl p-6 text-center flex flex-col">
             <p className="text-xs uppercase tracking-wide text-cream/60 mb-2">
               Effective Out-of-Pocket Loan
             </p>
             <p className="font-display text-3xl font-semibold text-sun-400 mb-2">₹60,000</p>
-            <p className="text-xs text-cream/60">plus ₹1,00,000 down payment</p>
+            <p className="text-xs text-cream/60 mb-6">plus ₹1,00,000 down payment</p>
+            <Link
+              to="/apply"
+              className="mt-auto inline-flex items-center justify-center rounded-full bg-coral-500 text-cream text-sm font-semibold px-5 py-3 hover:bg-coral-600 transition-colors"
+            >
+              Apply Now
+            </Link>
           </div>
         </div>
 
