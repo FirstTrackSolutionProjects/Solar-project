@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom"
+import { logoImage} from "../assets/asset"
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -19,9 +20,11 @@ function Footer() {
       <div className="max-w-6xl mx-auto px-6 py-14 grid md:grid-cols-[1.4fr_1fr_1fr] gap-10">
         <div className="min-w-0">
           <Link to="/" className="flex items-center gap-2 mb-4">
-            <span className="w-9 h-9 rounded-full bg-teal-500 flex items-center justify-center">
-              <span className="w-3.5 h-3.5 rounded-full bg-sun-400" />
-            </span>
+             <img
+                src={logoImage}
+                alt="First Track Solar Energy"
+                className="w-12 h-12 object-contain brightness-145 contrast-110"
+            />
             <span className="font-display text-lg font-semibold text-ink-700">
               First Track Solar Energy
             </span>

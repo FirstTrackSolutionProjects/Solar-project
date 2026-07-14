@@ -4,7 +4,6 @@ const contacts = [
   { label: "Website", value: "firsttracksolarenergy.in", href: "https://firsttracksolarenergy.in" },
   { label: "Email", value: "contact@firsttracksolarenergy.in", href: "mailto:contact@firsttracksolarenergy.in" },
   { label: "WhatsApp", value: "+91 90401 70727", href: "https://wa.me/919040170727" },
-  { label: "Mobile", value: "+91 82407 42313", href: "tel:+918240742313" },
 ]
 
 function ContactCTA() {
@@ -22,10 +21,10 @@ function ContactCTA() {
               Let's Power Your Home with Solar
             </h2>
             <p className="text-cream/70 mb-8 text-sm sm:text-base">
-              Get in touch with First Track Solution Technologies Pvt. Ltd. today.
+              Get in touch with First Track Solar Energy today.
             </p>
             
-             <a href="mailto:contact@firsttracksolutiontechnologies.com"
+             <a href="mailto:contact@firsttracksolarenergy.in"
               className="inline-flex items-center justify-center text-center rounded-full bg-coral-500 text-cream font-semibold px-6 py-3 hover:bg-coral-600 transition-colors w-full sm:w-auto">
               Request a Free Consultation
             </a>
