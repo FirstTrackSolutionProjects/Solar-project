@@ -21,8 +21,8 @@ function Navbar() {
     alt="First Track Solar Energy"
     className="w-12 h-12 object-contain brightness-145 contrast-110"
 />
-          <span className="font-display text-lg font-semibold text-ink-700 tracking-tight">
-            First Track Solar Energy
+          <span className="font-display text-lg font-semibold tracking-tight">
+            First Track <span className="text-coral-600">Solar Energy</span>
           </span>
         </Link>
 

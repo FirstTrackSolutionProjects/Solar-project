@@ -41,10 +41,7 @@ function About() {
               Making Solar Simple for Homes in Odisha
             </h1>
             <p className="text-ink-400 text-lg leading-relaxed max-w-md">
-              First Track Solution Technologies Pvt. Ltd. was built around a simple idea:
-              switching to solar shouldn't require homeowners to navigate subsidy paperwork,
-              loan eligibility, and installation logistics on their own. We handle the
-              complexity so families can focus on the outcome — lower bills and reliable power.
+             First Track Solar Energy is the renewable energy division of First Track Solution Technologies Pvt. Ltd. (FTST), dedicated to delivering reliable and affordable solar solutions for homes and businesses. We simplify every step of the solar journey by handling system design, subsidy assistance, financing guidance, installation, and ongoing support. Our goal is to make clean energy accessible, helping customers reduce electricity costs while contributing to a more sustainable future.
             </p>
           </div>
           <div className="relative">
