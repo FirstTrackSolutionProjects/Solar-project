@@ -1,14 +1,46 @@
 import { useState } from "react"
 import ContactCTA from "../components/ContactCTA.jsx"
-
-const systemOptions = ["On-Grid System", "Hybrid System", "Not sure yet"]
+import { SOLAR_PLANS_ENUM } from "../constants/enums.js"
+import { FaPaperPlane, FaSpinner } from "react-icons/fa"
+import sendContactUs from "../services/contact/send_contact_us.contact.service";
+import { toast } from "react-toastify";
 
 function Contact() {
+  const INITIAL_CONTACT_FORM_STATE = Object.freeze({
+    name: '',
+    phone: '',
+    email: '',
+    system: '',
+    message: ''
+  })
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState(INITIAL_CONTACT_FORM_STATE);
   const [submitted, setSubmitted] = useState(false)
 
-  function handleSubmit(e) {
-    e.preventDefault()
-    setSubmitted(true)
+  const handleChange = (e) => {
+    const name = e.target.name;
+    const value = e.target.value;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value
+    }))
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      setLoading(true);
+      console.log(formData);
+      await sendContactUs(formData);
+      setFormData(INITIAL_CONTACT_FORM_STATE);
+      setSubmitted(true);
+      toast.success("Message sent successfully");
+    } catch (error) {
+      console.error(error.message || "Something Went Wrong");
+      toast.error(error.message || "Failed to send message")
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -60,6 +92,9 @@ function Contact() {
                     <input
                       type="text"
                       required
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
                       placeholder="Your name"
                       className="w-full rounded-lg border border-ink-600/15 bg-cream px-4 py-2.5 text-sm text-ink-700 placeholder:text-ink-400/60 outline-none focus:border-teal-400"
                     />
@@ -71,6 +106,9 @@ function Contact() {
                     <input
                       type="tel"
                       required
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
                       placeholder="+91"
                       className="w-full rounded-lg border border-ink-600/15 bg-cream px-4 py-2.5 text-sm text-ink-700 placeholder:text-ink-400/60 outline-none focus:border-teal-400"
                     />
@@ -84,6 +122,9 @@ function Contact() {
                   <input
                     type="email"
                     required
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
                     placeholder="you@example.com"
                     className="w-full rounded-lg border border-ink-600/15 bg-cream px-4 py-2.5 text-sm text-ink-700 placeholder:text-ink-400/60 outline-none focus:border-teal-400"
                   />
@@ -94,12 +135,12 @@ function Contact() {
                     Interested In
                   </label>
                   <div className="flex flex-wrap gap-3">
-                    {systemOptions.map((opt) => (
+                    {Object.values(SOLAR_PLANS_ENUM).map((opt) => (
                       <label
                         key={opt}
                         className="flex items-center gap-2 text-sm text-ink-500 border border-ink-600/15 rounded-full px-4 py-2 cursor-pointer has-[:checked]:border-teal-500 has-[:checked]:text-teal-600 has-[:checked]:bg-teal-50"
                       >
-                        <input type="radio" name="system" value={opt} className="accent-teal-500" />
+                        <input type="radio" name="system" onChange={handleChange} value={opt} className="accent-teal-500" />
                         {opt}
                       </label>
                     ))}
@@ -112,6 +153,10 @@ function Contact() {
                   </label>
                   <textarea
                     rows={4}
+                    required
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
                     placeholder="Tell us about your home, roof size, or any questions you have"
                     className="w-full rounded-lg border border-ink-600/15 bg-cream px-4 py-2.5 text-sm text-ink-700 placeholder:text-ink-400/60 outline-none focus:border-teal-400 resize-none"
                   />
@@ -119,9 +164,15 @@ function Contact() {
 
                 <button
                   type="submit"
-                  className="inline-flex items-center rounded-full bg-coral-500 text-cream font-semibold px-6 py-3 hover:bg-coral-600 transition-colors"
+                  className="inline-flex gap-2 items-center rounded-full bg-coral-500 text-cream font-semibold px-6 py-3 hover:bg-coral-600 transition-colors"
+                  disabled={loading}
                 >
                   Request Free Consultation
+                  {loading ? (
+                    <FaSpinner className="animate-spin" />
+                  ) : (
+                    <FaPaperPlane />
+                  )}
                 </button>
               </form>
             )}
