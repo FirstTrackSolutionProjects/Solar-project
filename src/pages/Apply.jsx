@@ -10,7 +10,7 @@ const formConfig = {
   "Choose Your Solar System": {
     systemType: {
       type: "radio",
-      options: Object.values(SOLAR_PLANS_ENUM),
+      options: Object.values(SOLAR_PLANS_ENUM).filter(val => val!==SOLAR_PLANS_ENUM.NOT_SURE),
       config: {
         required: true,
         colSpan: 12,
