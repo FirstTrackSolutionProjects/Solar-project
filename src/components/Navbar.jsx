@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Link } from "react-router-dom"
+import { href, Link } from "react-router-dom"
 import { logoImage } from "../assets/asset"
 
 const navLinks = [
@@ -7,6 +7,7 @@ const navLinks = [
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
+  {label: "Apply Form", href: "/apply"}
 ]
 
 function Navbar() {
