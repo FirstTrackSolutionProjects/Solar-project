@@ -6,6 +6,7 @@ const quickLinks = [
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
+   { label: "Career", href: "/career" },
 ]
 
 const legalLinks = [
@@ -26,7 +27,7 @@ function Footer() {
                 className="w-12 h-12 object-contain brightness-145 contrast-110"
             />
             <span className="font-display text-lg font-semibold text-ink-700">
-              First Track Solar Energy
+              First Track <span className="text-coral-600">Solar Energy</span>
             </span>
           </Link>
           <p className="text-sm text-ink-400 max-w-sm leading-relaxed">

@@ -5,9 +5,10 @@ import { logoImage } from "../assets/asset"
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
+   { label: "Career", href: "/career" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
-  {label: "Apply Form", href: "/apply"}
+  {label: "Apply Now", href: "/apply", button:true}
 ]
 
 function Navbar() {
@@ -30,15 +31,19 @@ function Navbar() {
         <ul className="hidden md:flex items-center gap-8 text-sm font-medium text-ink-500">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <Link to={link.href} className="hover:text-teal-500 transition-colors">
+              <Link to={link.href}  onClick={() => setOpen(false)}
+        className={
+          link.button
+            ? "block w-full text-center rounded-lg bg-coral-500 text-white font-semibold py-3 px-5 hover:bg-coral-600 transition-colors"
+            : "block py-3 text-base font-medium text-ink-600 hover:text-teal-500 transition-colors"
+        }
+      >
                 {link.label}
               </Link>
             </li>
           ))}
         </ul>
 
-        
-        {/* Hamburger toggle — mobile only */}
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
@@ -65,27 +70,29 @@ function Navbar() {
           </span>
         </button>
       </nav>
-
-      {/* Mobile menu panel */}
+ {/* Mobile menu panel */}
       <div
         className={`md:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${
           open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <ul className="px-6 pb-6 pt-2 flex flex-col gap-1 border-t border-ink-600/10">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <Link
-                to={link.href}
-                onClick={() => setOpen(false)}
-                className="block py-3 text-base font-medium text-ink-600 hover:text-teal-500 transition-colors"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-          
-        </ul>
+        <ul className="px-6 pb-6 pt-2 flex flex-col gap-2 border-t border-ink-600/10">
+  {navLinks.map((link) => (
+    <li key={link.href}>
+      <Link
+        to={link.href}
+        onClick={() => setOpen(false)}
+        className={
+          link.button
+            ? "block w-full text-center rounded-lg bg-coral-500 text-white font-semibold py-3 hover:bg-coral-600 transition-colors"
+            : "block py-3 text-base font-medium text-ink-600 hover:text-teal-500 transition-colors"
+        }
+      >
+        {link.label}
+      </Link>
+    </li>
+  ))}
+</ul>
       </div>
     </header>
   )
