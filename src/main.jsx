@@ -10,6 +10,7 @@ import Apply from './pages/Apply.jsx'
 import Terms from './pages/Terms.jsx'
 import RefundCancellation from './pages/RefundCancellation.jsx'
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx'
+import Career from './pages/Career.jsx'
 import './index.css'
 
 const router = createBrowserRouter([
@@ -25,6 +26,7 @@ const router = createBrowserRouter([
       { path: 'terms', element: <Terms /> },
       { path: 'refund-cancellation', element: <RefundCancellation /> },
       { path: 'privacy-policy', element: <PrivacyPolicy /> },
+      {path:'career', element:<Career/>}
     ],
   },
 ])
