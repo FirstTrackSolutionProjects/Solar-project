@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 const Career = () => {
   return (
-    <div className="pt-24">
+    <div className="pt-0">
       <iframe
         src="https://firsttracksolutiontechnologies.com/career"
         title="Career"
